@@ -34,12 +34,78 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
-[data-testid="stSidebar"] {
-    background-color: #172554;
+/* Clean, light sidebar with clear hierarchy */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div {
+    background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FA 100%) !important;
 }
 
-[data-testid="stSidebar"] * {
-    color: white;
+[data-testid="stSidebar"] {
+    border-right: 1px solid #DCE6F0;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] small,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    color: #183153 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] label {
+    color: #38516F !important;
+    font-weight: 650 !important;
+    opacity: 1 !important;
+}
+
+/* Navigation options */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: transparent !important;
+    border-radius: 10px !important;
+    padding: 7px 10px !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    color: #29435F !important;
+    font-weight: 550 !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #DCEAFE !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {
+    color: #174EA6 !important;
+    font-weight: 750 !important;
+}
+
+/* Filter controls */
+[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+    background: #FFFFFF !important;
+    border: 1px solid #C9D8E8 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 7px rgba(24, 49, 83, 0.06) !important;
+}
+[data-testid="stSidebar"] div[data-baseweb="select"] *,
+[data-testid="stSidebar"] input {
+    color: #183153 !important;
+    -webkit-text-fill-color: #183153 !important;
+}
+[data-testid="stSidebar"] span[data-baseweb="tag"] {
+    background: #DCEFEF !important;
+    border: 1px solid #B9DEDC !important;
+    border-radius: 7px !important;
+}
+[data-testid="stSidebar"] span[data-baseweb="tag"] span {
+    color: #145B59 !important;
+    font-weight: 650 !important;
+}
+[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
+    fill: #145B59 !important;
+    color: #145B59 !important;
 }
 
 .main-title {
@@ -104,6 +170,66 @@ div[data-testid="stPlotlyChart"] {
     background: #F4F7FB !important;
     color: #172554 !important;
 }
+/* Polished dashboard surfaces and typography */
+[data-testid="stMain"] h1 {
+    letter-spacing: -0.7px;
+    font-weight: 800 !important;
+}
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+    letter-spacing: -0.25px;
+    font-weight: 750 !important;
+}
+[data-testid="stMain"] [data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E1EAF3;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 12px rgba(23, 37, 84, 0.045);
+}
+[data-testid="stMain"] [data-testid="stMetricLabel"] {
+    color: #58708C !important;
+    font-weight: 650 !important;
+}
+[data-testid="stMain"] [data-testid="stMetricValue"] {
+    color: #173B68 !important;
+    font-weight: 800 !important;
+}
+[data-testid="stMain"] .stTextArea textarea,
+[data-testid="stMain"] .stTextInput input,
+[data-testid="stMain"] .stSelectbox div[data-baseweb="select"] > div {
+    border: 1px solid #CBD9E8 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 2px 7px rgba(23, 37, 84, 0.04);
+}
+[data-testid="stMain"] .stTextArea textarea:focus,
+[data-testid="stMain"] .stTextInput input:focus {
+    border-color: #3B82A0 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 160, 0.14) !important;
+}
+[data-testid="stMain"] .stButton > button {
+    background: linear-gradient(135deg, #167D8D 0%, #176B87 100%) !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    font-weight: 750 !important;
+    min-height: 46px;
+    box-shadow: 0 4px 10px rgba(23, 107, 135, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+[data-testid="stMain"] .stButton > button:hover {
+    background: linear-gradient(135deg, #126C7A 0%, #145B76 100%) !important;
+    box-shadow: 0 6px 14px rgba(23, 107, 135, 0.22);
+    transform: translateY(-1px);
+}
+[data-testid="stMain"] [data-testid="stAlert"] {
+    border-radius: 12px !important;
+    border: 1px solid #DCE6F0;
+}
+[data-testid="stMain"] hr {
+    border-color: #DCE6F0 !important;
+}
+
 
 [data-testid="stMain"] p,
 [data-testid="stMain"] label,
@@ -151,8 +277,63 @@ div[data-testid="stPlotlyChart"] {
     border-radius: 10px;
 }
 
+
+/* Live Ticket Analysis hero */
+.live-analysis-hero {
+    background: linear-gradient(120deg, #173B68 0%, #176B78 100%);
+    border-radius: 18px;
+    padding: 25px 28px;
+    margin: 4px 0 22px 0;
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(23, 59, 104, 0.14);
+}
+.live-analysis-eyebrow {
+    color: #BFE9E7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 9px;
+}
+.live-analysis-heading {
+    color: #FFFFFF;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: -0.6px;
+}
+.live-analysis-description {
+    color: #E4F0F5;
+    font-size: 14px;
+    line-height: 1.55;
+    margin-top: 9px;
+    max-width: 720px;
+}
+[data-testid="stMain"] [data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px;
+    border-color: #E1EAF3;
+}
+
 /* Improve spacing and prevent cramped layouts on narrow phone screens. */
 @media (max-width: 768px) {
+    .live-analysis-hero {
+        padding: 19px 17px !important;
+        border-radius: 14px !important;
+        margin-bottom: 17px !important;
+    }
+
+    .live-analysis-heading {
+        font-size: 23px !important;
+    }
+
+    .live-analysis-description {
+        font-size: 13px !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stMetric"] {
+        padding: 11px !important;
+        border-radius: 11px !important;
+    }
+
     .block-container {
         padding-top: 1rem !important;
         padding-bottom: 1.5rem !important;
@@ -983,11 +1164,18 @@ try:
         )
     elif page == "Live Ticket Analysis":
 
-        st.title("Live Ticket Analysis")
-        st.write(
-            "Analyze a new support ticket using machine learning, "
-            "sentiment analysis, urgency detection, and customer "
-            "frustration scoring."
+        st.markdown(
+            '''
+            <div class="live-analysis-hero">
+                <div class="live-analysis-eyebrow">REAL-TIME SUPPORT WORKBENCH</div>
+                <div class="live-analysis-heading">Live Ticket Analysis</div>
+                <div class="live-analysis-description">
+                    Turn a support message into clear signals about customer
+                    sentiment, urgency, and frustration.
+                </div>
+            </div>
+            ''',
+            unsafe_allow_html=True
         )
 
         st.info(
