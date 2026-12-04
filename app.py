@@ -93,6 +93,135 @@ div[data-testid="stPlotlyChart"] {
     border: 1px solid #E2E8F0;
 }
 
+/* Keep the app readable when a phone or browser uses dark-mode preferences. */
+:root {
+    color-scheme: light;
+}
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: #F4F7FB !important;
+    color: #172554 !important;
+}
+
+[data-testid="stMain"] p,
+[data-testid="stMain"] label,
+[data-testid="stMain"] span,
+[data-testid="stMain"] li,
+[data-testid="stMain"] small,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] {
+    color: #334155;
+}
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4 {
+    color: #172554 !important;
+    opacity: 1 !important;
+}
+
+/* Consistent light inputs, including mobile browsers with dark mode enabled. */
+.stTextArea textarea,
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] > div,
+.stMultiSelect div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: #172554 !important;
+    border-color: #CBD5E1 !important;
+    -webkit-text-fill-color: #172554 !important;
+}
+
+.stTextArea textarea::placeholder,
+.stTextInput input::placeholder {
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1;
+}
+
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label {
+    color: #334155 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Improve spacing and prevent cramped layouts on narrow phone screens. */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 1.5rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .main-title {
+        font-size: 23px !important;
+        line-height: 1.25 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .subtitle {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        margin-bottom: 18px !important;
+    }
+
+    .section-title {
+        font-size: 19px !important;
+        line-height: 1.3 !important;
+        margin-top: 18px !important;
+        margin-bottom: 12px !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.45rem !important;
+    }
+
+    [data-testid="stMetricLabel"] {
+        font-size: 0.82rem !important;
+    }
+
+    .kpi-card {
+        min-height: 105px !important;
+        padding: 14px !important;
+        margin-bottom: 10px;
+    }
+
+    .kpi-value {
+        font-size: 23px !important;
+        margin-top: 8px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .kpi-label {
+        font-size: 12px !important;
+    }
+
+    div[data-testid="stPlotlyChart"] {
+        padding: 3px !important;
+        border-radius: 9px !important;
+    }
+
+    [data-testid="stDataFrame"] {
+        max-width: 100% !important;
+    }
+
+    .stButton button {
+        min-height: 46px;
+        font-size: 15px;
+    }
+
+    .stTextArea textarea {
+        font-size: 16px !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
