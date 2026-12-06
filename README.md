@@ -1,66 +1,113 @@
 # AI-Powered Customer Support Intelligence Platform
 
-An end-to-end data analytics and machine learning project that analyzes customer support tickets to uncover recurring issues, understand customer sentiment, identify potentially urgent cases, and monitor changes in support trends.
+An end-to-end customer support analytics project that combines Python, Natural Language Processing (NLP), machine learning, Power BI, and Streamlit to turn support ticket data into actionable insights.
 
-The project combines Python, Natural Language Processing (NLP), Machine Learning, and Power BI to transform raw support ticket data into useful operational insights.
+The project analyzes ticket categories, customer sentiment, urgency, recurring complaint themes, repeat-contact patterns, and changes in issue activity over time.
+
+**Live Streamlit application:** https://customer-support-intelligence-platform-bpcfwjrpkxzmqg3umfd95v.streamlit.app/
 
 ## Project Overview
 
-Customer support teams handle large volumes of tickets every day. Identifying common problems, understanding customer concerns, and recognizing repeated support interactions can be challenging when information is spread across thousands of records.
+Customer support teams handle large volumes of tickets. Important patterns can be difficult to identify when ticket descriptions, customer history, priority, and satisfaction data are reviewed separately.
 
-This project explores how data analysis and machine learning can help organize support tickets and highlight patterns that may require attention.
-
-The platform currently includes ticket classification, sentiment analysis, urgency flagging, complaint clustering, emerging issue monitoring, and a customer frustration scoring system.
+This platform brings those signals together through a reproducible Python analysis workflow, a Power BI report, and an interactive five-page Streamlit application.
 
 ## Key Features
 
 ### 1. Support Ticket Classification
-- Uses TF-IDF to convert ticket descriptions into numerical features.
-- Uses Logistic Regression to classify tickets into predefined issue categories.
-- Supports 11 issue categories.
+- Converts ticket descriptions into numerical features using TF-IDF.
+- Uses Logistic Regression to classify tickets into 11 predefined issue categories.
+- Includes a saved classifier and TF-IDF vectorizer for application-time predictions.
 
 ### 2. Customer Sentiment Analysis
 - Uses VADER sentiment analysis.
 - Classifies ticket descriptions as Positive, Negative, or Neutral.
-- Calculates sentiment scores for further analysis.
+- Retains sentiment scores for further analysis.
 
 ### 3. Urgency Identification
-- Combines ticket priority with sentiment results.
-- Flags tickets that have High or Urgent priority and Negative sentiment.
-- Provides a preliminary method for identifying tickets that may need attention.
+- Combines ticket priority with sentiment.
+- Flags tickets with High or Urgent priority and Negative sentiment.
+- Provides a transparent, rule-based indicator for cases that may need attention.
 
 ### 4. Complaint Clustering
 - Uses TF-IDF features and K-Means clustering.
-- Groups similar ticket descriptions into six clusters.
-- Helps explore recurring themes that may not be immediately visible from predefined categories.
+- Groups similar ticket descriptions into six exploratory clusters.
+- Helps surface recurring themes beyond the predefined ticket categories.
 
 ### 5. Emerging Issue Detection
 - Compares recent complaint-cluster activity with an earlier baseline period.
 - Uses a rolling three-month comparison.
-- Raises an alert when the cluster share increases by at least five percentage points and the recent period contains at least 50 tickets.
+- Raises an alert when a cluster's share increases by at least five percentage points and the recent period contains at least 50 tickets.
 
 ### 6. Customer Frustration Scoring
-A rule-based scoring system that combines four signals:
-
+A transparent, rule-based score combines four signals:
 - Sentiment
 - Ticket priority
 - Previous ticket history
 - Reopen count
 
-Each ticket receives a score between 0 and 100, with an explanation of the factors contributing to its score.
+Each ticket receives a score from 0 to 100, along with an explanation of the contributing factors. Scores are grouped into Low, Moderate, High, and Critical levels.
 
-Frustration levels are grouped into Low, Moderate, High, and Critical.
+This is an experimental escalation indicator, not a validated measure of customer emotion or a production decision system.
 
-### 7. Power BI Dashboard
+## Streamlit Application
 
-The Power BI report contains three analytical pages:
+The Streamlit application provides five interactive pages:
+
+| Page | Purpose |
+|---|---|
+| **Support Overview** | High-level ticket volume, sentiment, priority, and frustration indicators |
+| **Customer Experience** | Customer sentiment, repeat-contact patterns, satisfaction, and frustration analysis |
+| **Issue Intelligence** | Complaint clusters and emerging issue activity |
+| **Ticket Explorer** | Filter and inspect individual support tickets |
+| **Live Ticket Analysis** | Analyze a new ticket using the saved classifier and scoring logic |
+
+The interface includes animated visual elements and responsive dashboard styling. Animation effects are progressive enhancements; the dashboard's core data and analysis should remain usable when browser motion features are unavailable or reduced-motion preferences are enabled.
+
+### Run the Streamlit application locally
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Satyam4002/customer-support-intelligence-platform.git
+   cd customer-support-intelligence-platform
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv venv
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   .\venv\Scripts\Activate.ps1
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+4. Start the application:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+The application expects the processed CSV files and saved model files shown in the project structure below to be present.
+
+## Power BI Dashboard
+
+The Power BI report provides three analytical pages:
 
 **Support Overview**
 - Total support tickets
 - Average frustration score
 - High and Critical frustration tickets
-- Customer sentiment distribution
-- Ticket priority distribution
+- Customer sentiment and ticket priority distributions
 - Issue category distribution
 - Monthly ticket trends
 
@@ -72,8 +119,7 @@ The Power BI report contains three analytical pages:
 - Average customer satisfaction KPI
 
 **Issue Intelligence**
-- Emerging issue detection table
-- Emerging issue alert KPI
+- Emerging issue detection table and alert KPI
 - Ticket distribution across clusters
 - Monthly cluster trends
 - Cluster activity changes
@@ -83,16 +129,16 @@ The Power BI report contains three analytical pages:
 | Technology | Purpose |
 |---|---|
 | Python | Data processing and analysis |
-| Pandas | Data cleaning and manipulation |
-| Scikit-learn | Machine learning and clustering |
-| TF-IDF | Text feature extraction |
+| Pandas and NumPy | Data cleaning and numerical operations |
+| Scikit-learn | TF-IDF, classification, and clustering |
 | Logistic Regression | Ticket classification |
 | K-Means | Complaint clustering |
-| VADER | Sentiment analysis |
-| Matplotlib | Data visualization |
-| Power BI | Interactive analytics dashboard |
+| VADER Sentiment | Sentiment analysis |
+| Matplotlib and Plotly | Data visualization |
+| Streamlit | Interactive web application |
+| Power BI | Business intelligence reporting |
+| Joblib | Saving and loading trained models |
 | Git and GitHub | Version control and project hosting |
-| Streamlit | Planned interactive application interface |
 
 ## Dataset
 
@@ -100,23 +146,25 @@ The project uses the Support Ticket Dataset available on Hugging Face:
 
 https://huggingface.co/datasets/s2pidape/support-ticket-dataset
 
-Dataset configuration: `humans_only`
+- Dataset configuration: `humans_only`
+- Project sample: 15,000 English-language support tickets
 
-The project uses a sample of 15,000 English-language support tickets.
+The selected records include ticket descriptions, timestamps, issue categories, priority levels, product information, previous ticket counts, reopen counts, and customer satisfaction ratings.
 
-The selected records contain ticket descriptions, timestamps, issue categories, priority levels, product information, previous ticket counts, reopen counts, and customer satisfaction ratings.
-
-The dataset is synthetic. Therefore, the results demonstrate the analytical workflow and should not be interpreted as findings about actual customers or a real company's support operations.
+The dataset is synthetic. Results demonstrate an analytical workflow and should not be interpreted as findings about actual customers or a real company's support operations.
 
 ## Project Structure
 
 ```text
-customer_support_intelligence/
+customer-support-intelligence-platform/
+│
+├── .streamlit/
+│   └── config.toml
 │
 ├── data/
+│   ├── download_dataset.py
 │   ├── raw/
 │   │   └── support_tickets_english.csv
-│   │
 │   └── processed/
 │       ├── cleaned_support_tickets.csv
 │       ├── support_tickets_with_sentiment.csv
@@ -129,6 +177,7 @@ customer_support_intelligence/
 │   ├── ticket_classifier.pkl
 │   └── tfidf_vectorizer.pkl
 │
+├── app.py
 ├── clean_dataset.py
 ├── explore_dataset.py
 ├── prepare_tfidf.py
@@ -140,51 +189,14 @@ customer_support_intelligence/
 ├── emerging_issue_detection.py
 ├── frustration_score.py
 ├── verify_dataset.py
-│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+## Analysis Workflow
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Satyam4002/customer-support-intelligence-platform.git
-```
-
-### 2. Navigate to the project folder
-
-```bash
-cd customer-support-intelligence-platform
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-### 4. Activate the environment
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### 5. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Run the analysis scripts
-
-The scripts can be executed individually in the appropriate processing order.
-
-For example:
+The analysis scripts can be run individually in the following general order:
 
 ```bash
 python clean_dataset.py
@@ -198,28 +210,27 @@ python emerging_issue_detection.py
 python frustration_score.py
 ```
 
-The scripts generate processed datasets and model files used by the analysis workflow.
+These scripts generate the processed datasets and model files consumed by the dashboard. Run the workflow from the repository root so the relative data paths resolve correctly.
 
 ## Important Methodological Notes
 
-- The classification model achieved 100% accuracy on the current held-out test split. This unusually high result requires caution, particularly because the dataset is synthetic and contains recurring text patterns.
+- The classifier achieved 100% accuracy on the current held-out test split. This unusually high result requires caution because the dataset is synthetic and contains recurring text patterns.
 - Manually written test examples have shown that some predictions can have low confidence or incorrect semantic classifications.
 - VADER is a general-purpose sentiment tool and may misinterpret context in customer support messages.
-- Urgency identification is currently rule-based rather than a separately trained predictive model.
+- Urgency identification is rule-based rather than a separately trained predictive model.
 - Complaint clusters are exploratory groups and do not necessarily represent six distinct business issues.
 - Emerging issue detection uses transparent threshold-based rules and has not been validated as a production alerting system.
-- The frustration score is an experimental escalation indicator, not a clinically or operationally validated measure of customer frustration.
+- The frustration score is an experimental escalation indicator, not a clinically or operationally validated measure.
 - Missing customer satisfaction ratings are preserved rather than artificially filled.
+- Saved scikit-learn models should be loaded with a compatible scikit-learn version. Keep the model training and application environments aligned when changing dependency versions.
 
 ## Future Improvements
 
-- Develop an interactive Streamlit application.
-- Improve ticket classification using more robust NLP techniques.
 - Evaluate model generalization with additional real-world or independently sourced data.
 - Improve complaint cluster interpretability.
-- Add interactive ticket-level exploration and filtering.
-- Introduce more advanced anomaly detection for emerging issues.
+- Validate emerging issue alerts against additional time periods and independently reviewed examples.
 - Improve monitoring and evaluation of the frustration scoring approach.
+- Add automated tests for data processing, model inference, and dashboard behavior.
 
 ## Project Objective
 

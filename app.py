@@ -980,42 +980,116 @@ try:
     components.html(r"""
 <script>
 (function(){
-var P = window.parent, D = P.document;
-if (P.__csi) { try { P.__csi.mo.disconnect(); P.__csi.io.disconnect(); } catch(e){} }
-try { var c = window.frameElement.closest('[data-testid="stElementContainer"]');
-      if (c) c.style.cssText = 'position:absolute;height:0;overflow:hidden;margin:0'; } catch(e){}
-var io = new P.IntersectionObserver(function(es){ es.forEach(function(e){
-  if (e.isIntersecting){ e.target.classList.add('csi-in'); e.target.classList.remove('csi-wait'); io.unobserve(e.target); } }); },
-  {threshold: 0.12});
-function count(el){
-  var t = el.textContent.trim();
-  if (el._busy || el._shown === t) return;
-  var m = t.match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
-  el._shown = t; if (!m) return;
-  var num = parseFloat(m[2].replace(/,/g,'')), dec = (m[2].split('.')[1] || '').length, comma = m[2].indexOf(',') > -1;
-  var st = P.performance.now(); el._busy = true;
-  (function f(now){
-    var k = Math.min((now - st) / 1400, 1), v = num * (1 - Math.pow(1 - k, 4)), s = v.toFixed(dec);
-    if (comma) s = Number(s).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
-    if (k < 1) { el.textContent = m[1] + s + m[3]; P.requestAnimationFrame(f); }
-    else { el.textContent = t; el._busy = false; }
-  })(st);
-}
-function prep(){
-  D.querySelectorAll('.section-title,[data-testid="stPlotlyChart"],.panel,.story').forEach(function(el){
-    if (el._p) return; el._p = true;
-    if (el.getBoundingClientRect().top > P.innerHeight * 0.9){
-      el.classList.add('csi-rev');
-      if (el.getAttribute('data-testid') === 'stPlotlyChart') el.classList.add('csi-wait');
-      io.observe(el);
+  var P, D, frame, container, io, mo, tm;
+  try {
+    P = window.parent;
+    D = P.document;
+
+    /* Animation helpers are optional. If parent access or browser APIs are
+       unavailable, the normal dashboard remains visible and functional. */
+    if (!D || !D.body || !P.IntersectionObserver ||
+        !P.MutationObserver || !P.requestAnimationFrame ||
+        !P.performance || !P.performance.now) return;
+
+    if (P.__csi) {
+      try {
+        if (P.__csi.mo) P.__csi.mo.disconnect();
+        if (P.__csi.io) P.__csi.io.disconnect();
+      } catch (cleanupError) {}
     }
-  });
-  D.querySelectorAll('.kpi-value').forEach(count);
-}
-var tm, mo = new P.MutationObserver(function(){ clearTimeout(tm); tm = setTimeout(prep, 120); });
-mo.observe(D.body, {childList: true, subtree: true});
-P.__csi = {mo: mo, io: io}; prep();
-})();
+
+    frame = window.frameElement;
+    if (frame && frame.closest) {
+      container = frame.closest('[data-testid="stElementContainer"]');
+      if (container) {
+        container.style.cssText = 'position:absolute;height:0;overflow:hidden;margin:0';
+      }
+    }
+
+    io = new P.IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('csi-in');
+          entry.target.classList.remove('csi-wait');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+
+    function count(el) {
+      var original = el.textContent.trim();
+      if (el._busy || el._shown === original) return;
+
+      var match = original.match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
+      el._shown = original;
+      if (!match) return;
+
+      var number = parseFloat(match[2].replace(/,/g, ''));
+      var decimals = (match[2].split('.')[1] || '').length;
+      var hasCommas = match[2].indexOf(',') > -1;
+      var start = P.performance.now();
+      el._busy = true;
+
+      (function animate(now) {
+        var progress = Math.min((now - start) / 1400, 1);
+        var value = number * (1 - Math.pow(1 - progress, 4));
+        var formatted = value.toFixed(decimals);
+
+        if (hasCommas) {
+          formatted = Number(formatted).toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          });
+        }
+
+        if (progress < 1) {
+          el.textContent = match[1] + formatted + match[3];
+          P.requestAnimationFrame(animate);
+        } else {
+          el.textContent = original;
+          el._busy = false;
+        }
+      })(start);
+    }
+
+    function prep() {
+      D.querySelectorAll('.section-title,[data-testid="stPlotlyChart"],.panel,.story')
+        .forEach(function(el) {
+          if (el._p) return;
+          el._p = true;
+
+          if (el.getBoundingClientRect().top > P.innerHeight * 0.9) {
+            el.classList.add('csi-rev');
+            if (el.getAttribute('data-testid') === 'stPlotlyChart') {
+              el.classList.add('csi-wait');
+            }
+            io.observe(el);
+          }
+        });
+
+      D.querySelectorAll('.kpi-value').forEach(count);
+    }
+
+    mo = new P.MutationObserver(function() {
+      clearTimeout(tm);
+      tm = setTimeout(prep, 120);
+    });
+    mo.observe(D.body, {childList: true, subtree: true});
+
+    P.__csi = {mo: mo, io: io};
+    prep();
+  } catch (error) {
+    /* Fail open: do not leave a dashboard element hidden if enhancement fails. */
+    try {
+      if (container) {
+        container.style.position = '';
+        container.style.height = '';
+        container.style.overflow = '';
+        container.style.margin = '';
+      }
+    } catch (restoreError) {}
+  }
+})();;
 </script>
 """, height=0)
 

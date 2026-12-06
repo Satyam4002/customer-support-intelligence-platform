@@ -1,10 +1,13 @@
-
-datasets
-pandas
-numpy
-scikit-learn
-vaderSentiment
-matplotlib
-streamlit
-plotly
-joblib
+# Application and analysis dependencies.
+# The saved classifier and vectorizer were serialized with scikit-learn 1.9.1.
+# Use Python 3.12 or newer for this pinned NumPy release.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+vaderSentiment==3.3.2
+matplotlib==3.11.2
+streamlit==1.68.0
+plotly==6.9.0
+joblib==1.6.0
+# Required by data/download_dataset.py.
+datasets==5.2.0
