@@ -1020,7 +1020,7 @@ try:
       var original = el.textContent.trim();
       if (el._busy || el._shown === original) return;
 
-      var match = original.match(/^([^\\d-]*)(-?[\\d,]*\\.?\\d+)(.*)$/);
+      var match = original.match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
       el._shown = original;
       if (!match) return;
 
