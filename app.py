@@ -835,6 +835,56 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+
+# --------------------------------------------------
+# 2f. HERO, SCROLL STORYTELLING, METER REVEAL
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+.hero { position: relative; overflow: hidden; border-radius: 24px; padding: 46px 42px 40px; margin-bottom: 22px; color: #fff;
+        background: linear-gradient(120deg,#0B2545,#13496B,#167D8D,#3B3FA8,#0B2545); background-size: 300% 300%;
+        box-shadow: 0 22px 50px rgba(11,37,69,.28); animation: csi-gradient-drift 18s ease-in-out infinite; }
+.hero-in { position: relative; z-index: 2; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 12.5px;
+              font-weight: 650; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.hero-badge i { width: 8px; height: 8px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #5EEAD4; }
+.hero-title { font-size: 46px; font-weight: 800; letter-spacing: -1.4px; line-height: 1.08; margin: 16px 0 10px;
+              background: linear-gradient(90deg,#fff 0%,#BDEBF2 40%,#fff 80%); background-size: 200% 100%;
+              -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { font-size: 16.5px; color: rgba(255,255,255,.82); max-width: 640px; line-height: 1.55; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hero-chips span { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff;
+                   background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); }
+.orb { position: absolute; border-radius: 50%; filter: blur(46px); opacity: .55; z-index: 1; }
+.orb.a { width: 260px; height: 260px; right: -60px; top: -80px; background: #22D3EE; }
+.orb.b { width: 220px; height: 220px; left: 30%; bottom: -120px; background: #818CF8; }
+.pt { position: absolute; z-index: 1; border-radius: 50%; background: rgba(255,255,255,.75); box-shadow: 0 0 8px rgba(255,255,255,.8);
+      opacity: 0; animation: csi-float 9s linear infinite; }
+@keyframes csi-float { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-160px); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-badge i { animation: csi-blink 1.8s ease-in-out infinite; }
+  .orb.a { animation: csi-orb 11s ease-in-out infinite alternate; }
+  .orb.b { animation: csi-orb 14s ease-in-out infinite alternate-reverse; }
+  .hero-title { animation: csi-fade-up .9s cubic-bezier(.16,1,.3,1) .1s both, csi-shine 7s linear 1s infinite; }
+  .hero-sub, .hero-chips span { animation: csi-fade-up .9s cubic-bezier(.16,1,.3,1) .35s both; }
+  .hero-chips span:nth-child(2) { animation-delay: .45s; } .hero-chips span:nth-child(3) { animation-delay: .55s; }
+  .reveal { animation: csi-fade-up .7s cubic-bezier(.16,1,.3,1) var(--d) both; }
+}
+@keyframes csi-blink { 50% { opacity: .35; } }
+@keyframes csi-orb { to { transform: translate(-40px, 30px) scale(1.15); } }
+@keyframes csi-shine { to { background-position: -200% 0; } }
+@media (max-width: 768px) { .hero { padding: 30px 22px; } .hero-title { font-size: 31px; } }
+
+/* Scroll storytelling: sections below the fold reveal when reached (set by script) */
+div.csi-rev { opacity: 0; transform: translateY(30px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+div.csi-rev.csi-in { opacity: 1; transform: none; }
+.csi-wait .js-plotly-plot .barlayer .point, .csi-wait .js-plotly-plot .scatterlayer .js-line,
+.csi-wait .js-plotly-plot .scatterlayer .points path { animation-play-state: paused; }
+.js-plotly-plot .scatterlayer .js-line { filter: drop-shadow(0 3px 5px rgba(22,125,141,.35)); }
+</style>
+""", unsafe_allow_html=True)
+
 # --------------------------------------------------
 # 3. LOAD DATA
 # --------------------------------------------------
@@ -906,20 +956,68 @@ try:
     # 5. DASHBOARD HEADER
     # --------------------------------------------------
 
+    import random as _random
+    import streamlit.components.v1 as components
+    _rng = _random.Random(7)
+    _particles = "".join(
+        f'<i class="pt" style="left:{_rng.randint(2, 98)}%;top:{_rng.randint(35, 100)}%;'
+        f'width:{(s := _rng.randint(3, 7))}px;height:{s}px;'
+        f'animation-duration:{_rng.randint(6, 14)}s;animation-delay:-{_rng.randint(0, 12)}s"></i>'
+        for _ in range(24)
+    )
     st.markdown(
-        '<div class="main-title">'
-        'Customer Support Intelligence'
-        '</div>',
+        '<div class="hero"><div class="orb a"></div><div class="orb b"></div>' + _particles +
+        '<div class="hero-in"><span class="hero-badge"><i></i>Live support analytics</span>'
+        '<div class="hero-title">Customer Support Intelligence</div>'
+        '<div class="hero-sub">Monitor support performance, customer sentiment, '
+        'frustration and emerging issues.</div>'
+        '<div class="hero-chips"><span>Sentiment</span><span>Frustration</span><span>Emerging issues</span></div>'
+        '</div></div>',
         unsafe_allow_html=True
     )
 
-    st.markdown(
-        '<div class="subtitle">'
-        'Monitor support performance, customer sentiment, '
-        'frustration and emerging issues.'
-        '</div>',
-        unsafe_allow_html=True
-    )
+    # Script: KPI count-up, scroll reveals (runs once; uses the parent page)
+    components.html(r"""
+<script>
+(function(){
+var P = window.parent, D = P.document;
+if (P.__csi) { try { P.__csi.mo.disconnect(); P.__csi.io.disconnect(); } catch(e){} }
+try { var c = window.frameElement.closest('[data-testid="stElementContainer"]');
+      if (c) c.style.cssText = 'position:absolute;height:0;overflow:hidden;margin:0'; } catch(e){}
+var io = new P.IntersectionObserver(function(es){ es.forEach(function(e){
+  if (e.isIntersecting){ e.target.classList.add('csi-in'); e.target.classList.remove('csi-wait'); io.unobserve(e.target); } }); },
+  {threshold: 0.12});
+function count(el){
+  var t = el.textContent.trim();
+  if (el._busy || el._shown === t) return;
+  var m = t.match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
+  el._shown = t; if (!m) return;
+  var num = parseFloat(m[2].replace(/,/g,'')), dec = (m[2].split('.')[1] || '').length, comma = m[2].indexOf(',') > -1;
+  var st = P.performance.now(); el._busy = true;
+  (function f(now){
+    var k = Math.min((now - st) / 1400, 1), v = num * (1 - Math.pow(1 - k, 4)), s = v.toFixed(dec);
+    if (comma) s = Number(s).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    if (k < 1) { el.textContent = m[1] + s + m[3]; P.requestAnimationFrame(f); }
+    else { el.textContent = t; el._busy = false; }
+  })(st);
+}
+function prep(){
+  D.querySelectorAll('.section-title,[data-testid="stPlotlyChart"],.panel,.story').forEach(function(el){
+    if (el._p) return; el._p = true;
+    if (el.getBoundingClientRect().top > P.innerHeight * 0.9){
+      el.classList.add('csi-rev');
+      if (el.getAttribute('data-testid') === 'stPlotlyChart') el.classList.add('csi-wait');
+      io.observe(el);
+    }
+  });
+  D.querySelectorAll('.kpi-value').forEach(count);
+}
+var tm, mo = new P.MutationObserver(function(){ clearTimeout(tm); tm = setTimeout(prep, 120); });
+mo.observe(D.body, {childList: true, subtree: true});
+P.__csi = {mo: mo, io: io}; prep();
+})();
+</script>
+""", height=0)
 
     # --------------------------------------------------
     # 6. FILTERS
@@ -1055,6 +1153,8 @@ try:
         ),
         xaxis=dict(
             showgrid=False,
+            showspikes=True, spikemode="across", spikecolor="#167D8D",
+            spikethickness=1, spikedash="dot",
             linecolor="#CBD5E1",
             tickcolor="#CBD5E1",
             title_font=dict(size=12, color="#64748B")
@@ -1745,11 +1845,31 @@ try:
                 st.divider()
                 st.subheader("Customer Frustration Analysis")
 
-                score_col1, score_col2 = st.columns(2)
-                with score_col1:
-                    st.metric("Frustration Score", f"{frustration_score}/100")
-                with score_col2:
-                    st.metric("Frustration Level", frustration_level)
+                _lc = {"Low": "#2A9D8F", "Moderate": "#F4A261", "High": "#E76F51", "Critical": "#D62828"}
+                _factors = [
+                    ("Sentiment", sentiment_points[predicted_sentiment]),
+                    ("Priority", priority_points[priority]),
+                    ("Previous tickets", previous_ticket_points),
+                    ("Reopen count", reopen_points),
+                ]
+                _rows = "".join(
+                    f'<div class="lad reveal" style="--d:{600 + i*350}ms"><span class="lad-k" style="width:115px">{n}</span>'
+                    f'<div class="lad-track"><div class="lad-bar" style="width:{min(pts/35*100, 100):.0f}%;'
+                    f'background:#167D8D;--d:{600 + i*350}ms"></div></div><span class="lad-n">+{pts}</span></div>'
+                    for i, (n, pts) in enumerate(_factors)
+                )
+                meter_col, factor_col = st.columns([1, 1.4])
+                with meter_col:
+                    st.markdown(
+                        f'<div class="panel"><div class="panel-title">Frustration score</div>'
+                        f'<div class="ring" style="--target:{int(frustration_score)};--c:{_lc[frustration_level]}">'
+                        f'<div class="ring-num"></div></div>'
+                        f'<div class="panel-note">{frustration_score}/100 | Level: <b>{frustration_level}</b></div></div>',
+                        unsafe_allow_html=True)
+                with factor_col:
+                    st.markdown(
+                        f'<div class="panel"><div class="panel-title">Score factors</div>{_rows}</div>',
+                        unsafe_allow_html=True)
 
                 level_colors = {
                     "Low": "#2A9D8F",
