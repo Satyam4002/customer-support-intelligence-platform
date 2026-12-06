@@ -406,6 +406,435 @@ div[data-testid="stPlotlyChart"] {
 </style>
 """, unsafe_allow_html=True)
 
+
+# --------------------------------------------------
+# 2b. VISUAL REFINEMENTS (styling only - no feature changes)
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html, body, .stApp, [data-testid="stMain"], [data-testid="stSidebar"],
+button, input, textarea, select {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Page header */
+.main-title {
+    font-size: 30px;
+    letter-spacing: -0.6px;
+    color: #12305A;
+    line-height: 1.15;
+    padding-left: 14px;
+    border-left: 5px solid #167D8D;
+    margin-bottom: 8px;
+}
+.subtitle {
+    padding-left: 19px;
+    margin-bottom: 18px;
+}
+
+/* Section headings with a quiet divider line */
+.section-title {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 750;
+    color: #12305A;
+    margin: 30px 0 14px 0;
+}
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #DCE6F0;
+    margin-left: 16px;
+}
+
+/* KPI cards: white surface, coloured accent edge, icon chip */
+.kpi-card {
+    background: #FFFFFF !important;
+    color: #12305A;
+    border: 1px solid #E3EAF3;
+    border-left: 5px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(18, 48, 90, 0.06);
+}
+.kpi-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    background: color-mix(in srgb, var(--accent) 14%, white);
+}
+.kpi-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #58708C;
+    opacity: 1;
+}
+.kpi-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #12305A;
+    letter-spacing: -0.5px;
+    margin-top: 14px;
+}
+
+/* Charts, tables and metrics share one surface style */
+div[data-testid="stPlotlyChart"] {
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #E3EAF3;
+    box-shadow: 0 4px 16px rgba(18, 48, 90, 0.05);
+}
+[data-testid="stDataFrame"] {
+    border: 1px solid #E3EAF3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(18, 48, 90, 0.05);
+}
+[data-testid="stMain"] [data-testid="stMetric"] {
+    border-left: 4px solid #167D8D;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] h1 {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.4px;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    transition: background 0.15s ease;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #E6EFF8 !important;
+}
+
+/* Live Ticket Analysis intro */
+.live-analysis-eyebrow {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Keyboard focus */
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #167D8D !important;
+    outline-offset: 2px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# 2c. MOTION LAYER (animation only - no feature changes)
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+:root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --enter-distance: 22px;
+    --enter-duration: 520ms;
+}
+
+/* Hover and press feedback (also fine with reduced motion: no movement on load) */
+.kpi-card,
+div[data-testid="stPlotlyChart"],
+[data-testid="stMain"] [data-testid="stMetric"],
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    transition: transform 0.25s var(--ease-out),
+                box-shadow 0.25s var(--ease-out),
+                border-color 0.25s ease,
+                background 0.2s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(18, 48, 90, 0.13);
+    border-color: #CFE0EE;
+}
+div[data-testid="stPlotlyChart"]:hover,
+[data-testid="stMain"] [data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(18, 48, 90, 0.10);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    transform: translateX(3px);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    box-shadow: inset 3px 0 0 #167D8D;
+}
+
+/* Button: soft light sweep on hover, press-down on click */
+[data-testid="stMain"] .stButton > button {
+    position: relative;
+    overflow: hidden;
+}
+[data-testid="stMain"] .stButton > button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+}
+[data-testid="stMain"] .stButton > button:hover::after {
+    left: 130%;
+    transition: left 0.7s var(--ease-out);
+}
+[data-testid="stMain"] .stButton > button:active {
+    transform: translateY(0) scale(0.985);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* One orchestrated entrance: content fades up in reading order */
+    @keyframes csi-fade-up {
+        from { opacity: 0; transform: translateY(var(--enter-distance)); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    [data-testid="stMain"] [data-testid="stElementContainer"],
+    [data-testid="stMain"] .element-container {
+        animation: csi-fade-up var(--enter-duration) var(--ease-out) both;
+    }
+    [data-testid="stMain"] [data-testid="stElementContainer"]:nth-child(1),
+    [data-testid="stMain"] .element-container:nth-child(1) { animation-delay: 0ms; }
+    [data-testid="stMain"] [data-testid="stElementContainer"]:nth-child(2),
+    [data-testid="stMain"] .element-container:nth-child(2) { animation-delay: 60ms; }
+    [data-testid="stMain"] [data-testid="stElementContainer"]:nth-child(3),
+    [data-testid="stMain"] .element-container:nth-child(3) { animation-delay: 120ms; }
+    [data-testid="stMain"] [data-testid="stElementContainer"]:nth-child(4),
+    [data-testid="stMain"] .element-container:nth-child(4) { animation-delay: 180ms; }
+    [data-testid="stMain"] [data-testid="stElementContainer"]:nth-child(5),
+    [data-testid="stMain"] .element-container:nth-child(5) { animation-delay: 240ms; }
+    [data-testid="stMain"] [data-testid="stElementContainer"]:nth-child(n+6),
+    [data-testid="stMain"] .element-container:nth-child(n+6) { animation-delay: 300ms; }
+
+    /* Columns (KPI row, side-by-side charts) arrive one after another */
+    [data-testid="stMain"] [data-testid="stColumn"] {
+        animation: csi-fade-up var(--enter-duration) var(--ease-out) both;
+    }
+    [data-testid="stMain"] [data-testid="stColumn"]:nth-child(1) { animation-delay: 120ms; }
+    [data-testid="stMain"] [data-testid="stColumn"]:nth-child(2) { animation-delay: 190ms; }
+    [data-testid="stMain"] [data-testid="stColumn"]:nth-child(3) { animation-delay: 260ms; }
+    [data-testid="stMain"] [data-testid="stColumn"]:nth-child(4) { animation-delay: 330ms; }
+
+    /* Header accent bar grows in once */
+    @keyframes csi-bar-grow {
+        from { transform: scaleY(0); }
+        to   { transform: scaleY(1); }
+    }
+    .main-title { position: relative; border-left: 0; padding-left: 19px; }
+    .main-title::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 5px;
+        border-radius: 3px;
+        background: #167D8D;
+        transform-origin: top;
+        animation: csi-bar-grow 0.7s var(--ease-out) 0.15s both;
+    }
+    .subtitle { padding-left: 19px; }
+
+    /* KPI cards: value rises in, plus a single light sweep across the card */
+    @keyframes csi-value-in {
+        from { opacity: 0; transform: translateY(10px); letter-spacing: 1px; }
+        to   { opacity: 1; transform: translateY(0); letter-spacing: -0.5px; }
+    }
+    @keyframes csi-sweep {
+        from { left: -60%; }
+        to   { left: 130%; }
+    }
+    .kpi-card { position: relative; overflow: hidden; }
+    .kpi-value { animation: csi-value-in 0.8s var(--ease-out) 0.35s both; }
+    .kpi-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(22,125,141,0.10), transparent);
+        transform: skewX(-20deg);
+        animation: csi-sweep 1.4s ease-out 0.7s 1 both;
+        pointer-events: none;
+    }
+
+    /* Live analysis hero: slow drifting gradient */
+    @keyframes csi-gradient-drift {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .live-analysis-hero {
+        background: linear-gradient(120deg, #173B68, #176B78, #1E5A8C, #173B68);
+        background-size: 300% 300%;
+        animation: csi-gradient-drift 16s ease-in-out infinite;
+    }
+
+    /* Frustration result banner: pop in; Critical also pulses gently */
+    @keyframes csi-pop-in {
+        from { opacity: 0; transform: scale(0.94); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes csi-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.45); }
+        50%      { box-shadow: 0 0 0 12px rgba(214, 40, 40, 0); }
+    }
+    .level-banner { animation: csi-pop-in 0.6s var(--ease-out) both; }
+    .level-banner.level-critical {
+        animation: csi-pop-in 0.6s var(--ease-out) both,
+                   csi-pulse 2.2s ease-out 0.8s 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition-duration: 0.01ms !important; }
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# 2d. SIGNAL PANELS, AURORA BACKGROUND, SIDEBAR TAGS
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+@property --p { syntax: '<integer>'; inherits: true; initial-value: 0; }
+
+/* Slow drifting colour glow behind the dashboard */
+.stApp::before {
+    content: ""; position: fixed; inset: -20%; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(40% 35% at 18% 18%, rgba(22,125,141,.12), transparent 70%),
+      radial-gradient(35% 30% at 86% 14%, rgba(99,102,241,.10), transparent 70%),
+      radial-gradient(40% 35% at 72% 92%, rgba(16,185,129,.08), transparent 70%);
+    animation: csi-aurora 26s ease-in-out infinite alternate;
+}
+@keyframes csi-aurora { to { transform: translate3d(3%, 4%, 0) scale(1.08); } }
+[data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; }
+
+/* Sidebar filter tags: teal instead of default red */
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background: #DCEFEF !important; border: 1px solid #B9DEDC !important; border-radius: 8px !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] span, [data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    color: #145B59 !important; fill: #145B59 !important; font-weight: 650 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] > div { background: #FFFFFF !important; }
+
+/* Panels */
+.panel { background: #fff; border: 1px solid #E3EAF3; border-radius: 18px; padding: 20px 22px;
+         box-shadow: 0 6px 22px rgba(18,48,90,.06); min-height: 285px; }
+.panel-title { font-weight: 750; color: #12305A; font-size: 15px; margin-bottom: 16px; }
+.panel-note { color: #64748B; font-size: 12.5px; text-align: center; margin-top: 12px; }
+
+/* Ring gauge with real count-up */
+.ring { --p: 0; position: relative; width: 150px; height: 150px; margin: 6px auto 0; border-radius: 50%;
+        display: grid; place-items: center;
+        background: conic-gradient(var(--c) calc(var(--p) * 1%), #E6EDF5 0);
+        animation: csi-ring 1.8s cubic-bezier(.16,1,.3,1) .3s both; }
+.ring::before { content: ""; position: absolute; inset: 14px; background: #fff; border-radius: 50%; }
+.ring-num { position: relative; counter-reset: p var(--p); font-size: 38px; font-weight: 800; color: #12305A; }
+.ring-num::after { content: counter(p); }
+@keyframes csi-ring { to { --p: var(--target); } }
+
+/* Sentiment pulse bar */
+.pulse { display: flex; height: 22px; border-radius: 12px; overflow: hidden; background: #EEF2F7; gap: 3px; margin-bottom: 20px; }
+.seg { height: 100%; animation: csi-grow 1.1s cubic-bezier(.16,1,.3,1) var(--d) both; }
+@keyframes csi-grow { from { width: 0; } }
+.leg { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #475569; font-size: 14px; }
+.leg b { color: #12305A; min-width: 70px; } .leg span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Priority ladder */
+.lad { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; font-size: 14px; }
+.lad-k { width: 58px; font-weight: 650; color: #12305A; }
+.lad-track { flex: 1; height: 14px; background: #EEF2F7; border-radius: 8px; overflow: hidden; }
+.lad-bar { height: 100%; border-radius: 8px; animation: csi-grow 1.1s cubic-bezier(.16,1,.3,1) var(--d) both; }
+.lad-n { width: 56px; text-align: right; color: #475569; font-variant-numeric: tabular-nums; }
+
+/* Priority x sentiment heat grid */
+.hg { display: grid; grid-template-columns: 82px repeat(3, 1fr); gap: 8px; }
+.hg-h { font-size: 12.5px; font-weight: 700; color: #58708C; text-align: center; padding-bottom: 4px; }
+.hg-r { display: flex; align-items: center; font-weight: 650; color: #12305A; font-size: 14px; }
+.hg-c { border-radius: 12px; padding: 18px 6px; text-align: center; font-weight: 750; color: #12305A;
+        font-variant-numeric: tabular-nums; animation: csi-cell .6s cubic-bezier(.16,1,.3,1) var(--d) both;
+        transition: transform .2s ease; }
+.hg-c:hover { transform: scale(1.06); }
+@keyframes csi-cell { from { opacity: 0; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .stApp::before { animation: none; } }
+</style>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# 2e. CHIP FILTERS, STORY CARDS, ANIMATED CHARTS
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+/* Filter chips (st.pills) */
+[data-testid="stSidebar"] button[data-testid="stBaseButton-pills"],
+[data-testid="stSidebar"] button[data-testid="stBaseButton-pillsActive"] {
+    border-radius: 999px !important; font-weight: 650; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+[data-testid="stSidebar"] button[data-testid="stBaseButton-pills"] { background: #fff !important; border: 1px solid #C9D8E8 !important; }
+[data-testid="stSidebar"] button[data-testid="stBaseButton-pillsActive"] {
+    background: linear-gradient(135deg,#167D8D,#176B87) !important; border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(23,107,135,.28);
+}
+[data-testid="stSidebar"] button[data-testid="stBaseButton-pillsActive"] * { color: #fff !important; }
+[data-testid="stSidebar"] button[data-testid^="stBaseButton-pills"]:hover { transform: translateY(-2px); }
+
+/* Sidebar "in view" summary */
+.fsum { background: #fff; border: 1px solid #DCE6F0; border-radius: 14px; padding: 14px 16px; margin: 6px 0 14px; }
+.fsum b { font-size: 26px; color: #12305A; margin-right: 8px; }
+.fsum span { color: #58708C; font-size: 13px; }
+.fsum-track { height: 8px; background: #EAF0F6; border-radius: 6px; margin-top: 10px; overflow: hidden; }
+.fsum-bar { height: 100%; border-radius: 6px; background: linear-gradient(90deg,#167D8D,#6366F1); transition: width .8s cubic-bezier(.16,1,.3,1); animation: csi-grow 1s cubic-bezier(.16,1,.3,1) both; }
+
+/* Data story cards with count-up percentages */
+.story { background: #fff; border: 1px solid #E3EAF3; border-left: 5px solid var(--c); border-radius: 18px; padding: 20px 22px;
+         box-shadow: 0 6px 22px rgba(18,48,90,.06); }
+.big { --p: 0; counter-reset: p var(--p); font-size: 54px; font-weight: 800; line-height: 1; color: var(--c);
+       letter-spacing: -1.5px; animation: csi-ring 1.8s cubic-bezier(.16,1,.3,1) var(--d) both; }
+.big::after { content: counter(p) "%"; }
+.story-t { margin-top: 10px; color: #334155; font-size: 14.5px; line-height: 1.45; }
+
+/* Chart animation: bars grow, lines draw, markers fade in (redraws on every filter change) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes csi-bar { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  @keyframes csi-draw { from { stroke-dashoffset: 3000; } to { stroke-dashoffset: 0; } }
+  @keyframes csi-fade { from { opacity: 0; } }
+  .js-plotly-plot .barlayer .point { transform-box: fill-box; transform-origin: 50% 100%;
+      animation: csi-bar .9s cubic-bezier(.16,1,.3,1) both; }
+  .js-plotly-plot .barlayer .point:nth-child(2) { animation-delay: .08s; }
+  .js-plotly-plot .barlayer .point:nth-child(3) { animation-delay: .16s; }
+  .js-plotly-plot .barlayer .point:nth-child(4) { animation-delay: .24s; }
+  .js-plotly-plot .barlayer .point:nth-child(5) { animation-delay: .32s; }
+  .js-plotly-plot .barlayer .point:nth-child(n+6) { animation-delay: .4s; }
+  .js-plotly-plot .scatterlayer .js-line { stroke-dasharray: 3000; animation: csi-draw 1.8s ease-out both; }
+  .js-plotly-plot .scatterlayer .points path { animation: csi-fade .5s ease 1.3s both; }
+}
+</style>
+""", unsafe_allow_html=True)
+
 # --------------------------------------------------
 # 3. LOAD DATA
 # --------------------------------------------------
@@ -479,7 +908,7 @@ try:
 
     st.markdown(
         '<div class="main-title">'
-        'CUSTOMER SUPPORT INTELLIGENCE'
+        'Customer Support Intelligence'
         '</div>',
         unsafe_allow_html=True
     )
@@ -498,23 +927,21 @@ try:
 
     st.sidebar.subheader("Dashboard Filters")
 
-    selected_priority = st.sidebar.multiselect(
-        "Priority",
-        options=sorted(tickets["priority"].dropna().unique()),
-        default=sorted(tickets["priority"].dropna().unique())
-    )
+    def chip_filter(label, options, key):
+        if hasattr(st, "pills"):
+            picked = st.sidebar.pills(
+                label, options, selection_mode="multi", default=options, key=key
+            )
+        else:
+            picked = st.sidebar.multiselect(label, options, default=options, key=key)
+        return list(picked) if picked else list(options)
 
-    selected_sentiment = st.sidebar.multiselect(
-        "Sentiment",
-        options=sorted(tickets["sentiment"].dropna().unique()),
-        default=sorted(tickets["sentiment"].dropna().unique())
-    )
-
-    selected_category = st.sidebar.multiselect(
-        "Category",
-        options=sorted(tickets["category"].dropna().unique()),
-        default=sorted(tickets["category"].dropna().unique())
-    )
+    selected_priority = chip_filter(
+        "Priority", sorted(tickets["priority"].dropna().unique()), "f_priority")
+    selected_sentiment = chip_filter(
+        "Sentiment", sorted(tickets["sentiment"].dropna().unique()), "f_sentiment")
+    selected_category = chip_filter(
+        "Category", sorted(tickets["category"].dropna().unique()), "f_category")
 
     filtered_tickets = tickets[
         tickets["priority"].isin(selected_priority)
@@ -527,6 +954,14 @@ try:
         f"{len(tickets):,} support tickets"
     )
 
+    _share = len(filtered_tickets) / max(len(tickets), 1) * 100
+    st.sidebar.markdown(
+        f'<div class="fsum"><b>{len(filtered_tickets):,}</b>'
+        f'<span>of {len(tickets):,} tickets in view</span>'
+        f'<div class="fsum-track"><div class="fsum-bar" style="width:{_share:.1f}%"></div></div></div>',
+        unsafe_allow_html=True
+    )
+
     # --------------------------------------------------
     # 7. COMMON KPI FUNCTION
     # --------------------------------------------------
@@ -535,14 +970,63 @@ try:
 
         st.markdown(
             f"""
-            <div class="kpi-card" style="background:{color};">
-                <div class="kpi-icon">{icon}</div>
-                <div class="kpi-label">{title}</div>
+            <div class="kpi-card" style="--accent:{color};">
+                <div class="kpi-top">
+                    <span class="kpi-icon">{icon}</span>
+                    <span class="kpi-label">{title}</span>
+                </div>
                 <div class="kpi-value">{value}</div>
             </div>
             """,
             unsafe_allow_html=True
         )
+
+    SENT_COLORS = {"Positive": "#10B981", "Neutral": "#F59E0B", "Negative": "#EF4444"}
+    PRIO_COLORS = {"Low": "#10B981", "Medium": "#3B82F6", "High": "#F59E0B", "Urgent": "#EF4444"}
+
+    def _rgba(h, a):
+        h = h.lstrip("#")
+        return f"rgba({int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)},{a:.2f})"
+
+    def ring_gauge(value, title, color):
+        p = int(round(max(0, min(float(value), 100))))
+        return (f'<div class="panel"><div class="panel-title">{title}</div>'
+                f'<div class="ring" style="--target:{p};--c:{color}"><div class="ring-num"></div></div>'
+                f'<div class="panel-note">{value:.2f} on a 0 to 100 scale</div></div>')
+
+    def sentiment_pulse(counts):
+        total = int(counts.sum()); segs = legend = ""
+        for i, k in enumerate(["Positive", "Neutral", "Negative"]):
+            n = int(counts.get(k, 0)); pct = n / total * 100 if total else 0
+            segs += f'<div class="seg" style="width:{pct:.2f}%;background:{SENT_COLORS[k]};--d:{i*120}ms"></div>'
+            legend += (f'<div class="leg"><span class="dot" style="background:{SENT_COLORS[k]}"></span>'
+                       f'<b>{k}</b><span>{pct:.1f}% ({n:,})</span></div>')
+        return f'<div class="panel"><div class="panel-title">Customer sentiment</div><div class="pulse">{segs}</div>{legend}</div>'
+
+    def priority_ladder(counts):
+        order = ["Urgent", "High", "Medium", "Low"]
+        mx = max([int(counts.get(k, 0)) for k in order] + [1]); rows = ""
+        for i, k in enumerate(order):
+            n = int(counts.get(k, 0))
+            rows += (f'<div class="lad"><span class="lad-k">{k}</span><div class="lad-track">'
+                     f'<div class="lad-bar" style="width:{n/mx*100:.1f}%;background:{PRIO_COLORS[k]};--d:{i*100}ms"></div>'
+                     f'</div><span class="lad-n">{n:,}</span></div>')
+        return f'<div class="panel"><div class="panel-title">Ticket priority</div>{rows}</div>'
+
+    def heat_grid(df):
+        ct = pd.crosstab(df["priority"], df["sentiment"]).reindex(
+            index=["Urgent", "High", "Medium", "Low"],
+            columns=["Positive", "Neutral", "Negative"], fill_value=0).fillna(0)
+        mx = max(int(ct.values.max()), 1)
+        html = '<div class="hg-h"></div>' + "".join(f'<div class="hg-h">{c}</div>' for c in ct.columns)
+        i = 0
+        for r, row in ct.iterrows():
+            html += f'<div class="hg-r">{r}</div>'
+            for c in ct.columns:
+                v = int(row[c]); i += 1
+                html += (f'<div class="hg-c" style="background:{_rgba(SENT_COLORS[c], 0.10 + 0.75*v/mx)};'
+                         f'--d:{i*50}ms">{v:,}</div>')
+        return f'<div class="panel" style="min-height:0"><div class="hg">{html}</div></div>'
 
     # --------------------------------------------------
     # 8. COMMON CHART SETTINGS
@@ -552,13 +1036,33 @@ try:
         paper_bgcolor="white",
         plot_bgcolor="white",
         font=dict(
-            family="Arial",
-            color="#334155"
+            family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif",
+            color="#334155",
+            size=13
         ),
-        margin=dict(t=45, b=35, l=35, r=25),
+        margin=dict(t=30, b=40, l=40, r=25),
         hoverlabel=dict(
-            bgcolor="#172554",
-            font_color="white"
+            bgcolor="#12305A",
+            font_color="white",
+            font_size=13
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0
+        ),
+        xaxis=dict(
+            showgrid=False,
+            linecolor="#CBD5E1",
+            tickcolor="#CBD5E1",
+            title_font=dict(size=12, color="#64748B")
+        ),
+        yaxis=dict(
+            gridcolor="#EEF2F7",
+            zeroline=False,
+            title_font=dict(size=12, color="#64748B")
         )
     )
 
@@ -628,110 +1132,34 @@ try:
                 "🔔"
             )
 
-        # Sentiment donut chart
+        from html import escape as _esc
+        _n = max(total_tickets, 1)
+        _neg = int(round(filtered_tickets["sentiment"].eq("Negative").sum() / _n * 100))
+        _hi = int(round(filtered_tickets["priority"].isin(["High", "Urgent"]).sum() / _n * 100))
+        _cats = filtered_tickets["category"].value_counts()
+        _top = _esc(str(_cats.index[0])) if len(_cats) else "n/a"
+        _topp = int(round(_cats.iloc[0] / _n * 100)) if len(_cats) else 0
+        _stories = [
+            (_neg, "#EF4444", "of tickets carry negative customer sentiment."),
+            (_hi, "#F59E0B", "of tickets are High or Urgent priority."),
+            (_topp, "#167D8D", f"of tickets are about <b>{_top}</b>, the most reported category."),
+        ]
+        st.markdown('<div class="section-title">The story in your data</div>', unsafe_allow_html=True)
+        s_cols = st.columns(3)
+        for i, (v, c, t) in enumerate(_stories):
+            with s_cols[i]:
+                st.markdown(
+                    f'<div class="story" style="--c:{c};--d:{i*150}ms"><div class="big" style="--target:{v}"></div>'
+                    f'<div class="story-t">{t}</div></div>', unsafe_allow_html=True)
 
-        st.markdown(
-            '<div class="section-title">'
-            'Customer Sentiment Distribution'
-            '</div>',
-            unsafe_allow_html=True
-        )
-
-        sentiment_counts = (
-            filtered_tickets["sentiment"]
-            .value_counts()
-            .rename_axis("Sentiment")
-            .reset_index(name="Tickets")
-        )
-
-        sentiment_colors = {
-            "Positive": "#10B981",
-            "Negative": "#EF4444",
-            "Neutral": "#F59E0B"
-        }
-
-        fig_sentiment = px.pie(
-            sentiment_counts,
-            names="Sentiment",
-            values="Tickets",
-            hole=0.58,
-            color="Sentiment",
-            color_discrete_map=sentiment_colors
-        )
-
-        fig_sentiment.update_traces(
-            textinfo="percent+label",
-            hovertemplate=(
-                "<b>%{label}</b><br>"
-                "Tickets: %{value:,}<br>"
-                "Share: %{percent}"
-                "<extra></extra>"
-            )
-        )
-
-        fig_sentiment.update_layout(
-            **chart_layout,
-            height=390,
-            showlegend=True
-        )
-
-        st.plotly_chart(
-            fig_sentiment,
-            use_container_width=True
-        )
-
-        # Priority chart
-
-        st.markdown(
-            '<div class="section-title">'
-            'Ticket Priority Distribution'
-            '</div>',
-            unsafe_allow_html=True
-        )
-
-        priority_counts = (
-            filtered_tickets["priority"]
-            .value_counts()
-            .reindex(["Low", "Medium", "High", "Urgent"])
-            .dropna()
-            .reset_index()
-        )
-
-        priority_counts.columns = ["Priority", "Tickets"]
-
-        fig_priority = px.bar(
-            priority_counts,
-            x="Priority",
-            y="Tickets",
-            color="Priority",
-            color_discrete_map={
-                "Low": "#10B981",
-                "Medium": "#3B82F6",
-                "High": "#F59E0B",
-                "Urgent": "#EF4444"
-            },
-            text="Tickets"
-        )
-
-        fig_priority.update_traces(
-            textposition="outside",
-            hovertemplate=(
-                "<b>%{x}</b><br>"
-                "Tickets: %{y:,}"
-                "<extra></extra>"
-            )
-        )
-
-        fig_priority.update_layout(
-            **chart_layout,
-            height=390,
-            showlegend=False
-        )
-
-        st.plotly_chart(
-            fig_priority,
-            use_container_width=True
-        )
+        st.markdown('<div class="section-title">Signal Overview</div>', unsafe_allow_html=True)
+        g1, g2, g3 = st.columns([1, 1.25, 1.25])
+        with g1:
+            st.markdown(ring_gauge(average_frustration, "Average frustration", "#167D8D"), unsafe_allow_html=True)
+        with g2:
+            st.markdown(sentiment_pulse(filtered_tickets["sentiment"].value_counts()), unsafe_allow_html=True)
+        with g3:
+            st.markdown(priority_ladder(filtered_tickets["priority"].value_counts()), unsafe_allow_html=True)
 
         # Monthly trend
 
@@ -839,40 +1267,8 @@ try:
 
         with right:
 
-            st.subheader("Sentiment by Priority")
-
-            sentiment_priority = (
-                filtered_tickets
-                .groupby(["priority", "sentiment"])
-                .size()
-                .reset_index(name="Tickets")
-            )
-
-            fig_sentiment_priority = px.bar(
-                sentiment_priority,
-                x="priority",
-                y="Tickets",
-                color="sentiment",
-                barmode="stack",
-                color_discrete_map={
-                    "Positive": "#10B981",
-                    "Negative": "#EF4444",
-                    "Neutral": "#F59E0B"
-                },
-                category_orders={
-                    "priority": ["Low", "Medium", "High", "Urgent"]
-                }
-            )
-
-            fig_sentiment_priority.update_layout(
-                **chart_layout,
-                height=400
-            )
-
-            st.plotly_chart(
-                fig_sentiment_priority,
-                use_container_width=True
-            )
+            st.subheader("Priority vs Sentiment")
+            st.markdown(heat_grid(filtered_tickets), unsafe_allow_html=True)
 
         # Satisfaction analysis
 
@@ -1160,14 +1556,19 @@ try:
         st.dataframe(
             explorer_data[selected_columns],
             use_container_width=True,
-            hide_index=True
+            hide_index=True,
+            column_config={
+                "frustration_score": st.column_config.ProgressColumn(
+                    "Frustration", min_value=0, max_value=100, format="%d"
+                )
+            }
         )
     elif page == "Live Ticket Analysis":
 
         st.markdown(
             '''
             <div class="live-analysis-hero">
-                <div class="live-analysis-eyebrow">REAL-TIME SUPPORT WORKBENCH</div>
+                <div class="live-analysis-eyebrow">Real-time support workbench</div>
                 <div class="live-analysis-heading">Live Ticket Analysis</div>
                 <div class="live-analysis-description">
                     Turn a support message into clear signals about customer
@@ -1359,17 +1760,18 @@ try:
 
                 st.markdown(
                     f"""
-                    <div style="
+                    <div class="level-banner{' level-critical' if frustration_level == 'Critical' else ''}" style="
                         background-color: {level_colors[frustration_level]};
-                        padding: 14px;
-                        border-radius: 10px;
+                        padding: 16px;
+                        border-radius: 14px;
+                        box-shadow: 0 4px 14px rgba(18, 48, 90, 0.12);
                         text-align: center;
                         color: white;
                         font-size: 18px;
                         font-weight: bold;
                         margin-top: 10px;
                     ">
-                        CUSTOMER FRUSTRATION LEVEL: {frustration_level.upper()}
+                        Customer frustration level: {frustration_level}
                     </div>
                     """,
                     unsafe_allow_html=True
@@ -1436,7 +1838,10 @@ try:
                     yaxis_title="Points Added",
                     yaxis=dict(range=[0, 35], dtick=5),
                     margin=dict(l=30, r=30, t=75, b=50),
-                    font=dict(size=13)
+                    font=dict(
+                        family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif",
+                        size=13
+                    )
                 )
 
                 st.plotly_chart(
