@@ -1837,6 +1837,9 @@ try:
                 # 4. Predict ticket category
                 ticket_vector = vectorizer.transform([ticket_text])
                 predicted_category = classifier.predict(ticket_vector)[0]
+                prediction_confidence = float(
+                    classifier.predict_proba(ticket_vector).max()
+                ) * 100
 
                 # 5. Analyze sentiment
                 sentiment_result = sentiment_analyzer.polarity_scores(ticket_text)
@@ -1853,13 +1856,24 @@ try:
                 st.divider()
                 st.subheader("Initial Analysis Results")
 
-                result_col1, result_col2, result_col3 = st.columns(3)
+                priority_score = {
+                    "Urgent": 25,
+                    "High": 20,
+                    "Medium": 10,
+                    "Low": 0
+                }[priority]
+
+                result_col1, result_col2, result_col3, result_col4, result_col5 = st.columns(5)
                 with result_col1:
                     st.metric("Predicted Category", predicted_category)
                 with result_col2:
-                    st.metric("Predicted Sentiment", predicted_sentiment)
+                    st.metric("Prediction Confidence", f"{prediction_confidence:.2f}%")
                 with result_col3:
+                    st.metric("Predicted Sentiment", predicted_sentiment)
+                with result_col4:
                     st.metric("Sentiment Score", f"{sentiment_score:.3f}")
+                with result_col5:
+                    st.metric("Priority Score", f"{priority_score}/25")
 
                 # 6. Urgency detection
                 urgency_flag = (
