@@ -1,4 +1,3 @@
-
 import pandas as pd
 from pathlib import Path
 import joblib
@@ -238,3 +237,69 @@ joblib.dump(model, "models/ticket_classifier.pkl")
 joblib.dump(vectorizer, "models/tfidf_vectorizer.pkl")
 
 print("\nModel and vectorizer saved successfully!")
+
+# Calculate training accuracy
+y_train_pred = model.predict(X_train_tfidf)
+train_accuracy = accuracy_score(y_train, y_train_pred)
+
+print("\nTRAINING ACCURACY:")
+print(f"{train_accuracy * 100:.2f}%")
+
+print("\nTESTING ACCURACY:")
+print(f"{accuracy * 100:.2f}%")
+
+
+# ==========================================
+# INDIVIDUAL TICKET ACCURACY AND CONFIDENCE
+# ==========================================
+
+# Create a results table
+ticket_results = pd.DataFrame({
+    "Ticket Description": X_test.values,
+    "Actual Category": y_test.values,
+    "Predicted Category": y_pred
+})
+
+# Check whether each prediction is correct
+ticket_results["Correct"] = (
+    ticket_results["Actual Category"] ==
+    ticket_results["Predicted Category"]
+)
+
+# Calculate prediction confidence
+probabilities = model.predict_proba(X_test_tfidf)
+
+ticket_results["Confidence"] = (
+    probabilities.max(axis=1) * 100
+)
+
+# Display the first 20 ticket results
+print("\nINDIVIDUAL TICKET EVALUATION")
+print("--------------------------------")
+
+for _, row in ticket_results.head(20).iterrows():
+
+    print("\nTicket:", row["Ticket Description"])
+    print("Actual Category:", row["Actual Category"])
+    print("Predicted Category:", row["Predicted Category"])
+    print(f"Confidence: {row['Confidence']:.2f}%")
+
+    if row["Correct"]:
+        print("Result: CORRECT")
+    else:
+        print("Result: INCORRECT")
+
+# Overall individual evaluation summary
+print("\nTICKET EVALUATION SUMMARY")
+print("--------------------------------")
+
+print("Total tickets evaluated:", len(ticket_results))
+
+print("Correct predictions:",
+      ticket_results["Correct"].sum())
+
+print("Incorrect predictions:",
+      (~ticket_results["Correct"]).sum())
+
+print("Overall accuracy:",
+      f"{ticket_results['Correct'].mean() * 100:.2f}%")
